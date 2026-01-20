@@ -1,0 +1,1059 @@
+{
+	"info": {
+		"_postman_id": "civicfusion-api-collection",
+		"name": "CivicFusion API",
+		"description": "Complete API collection for CivicFusion backend testing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Signup - Citizen",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set(\"citizen_token\", jsonData.token);",
+									"    pm.environment.set(\"citizen_id\", jsonData.user.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Alice Citizen\",\n  \"email\": \"alice@test.com\",\n  \"password\": \"test123\",\n  \"role\": \"citizen\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/signup",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "signup"]
+						}
+					}
+				},
+				{
+					"name": "Signup - Volunteer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set(\"volunteer_token\", jsonData.token);",
+									"    pm.environment.set(\"volunteer_id\", jsonData.user.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Bob Volunteer\",\n  \"email\": \"bob@test.com\",\n  \"password\": \"test123\",\n  \"role\": \"volunteer\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/signup",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "signup"]
+						}
+					}
+				},
+				{
+					"name": "Signup - Future Official",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set(\"future_official_token\", jsonData.token);",
+									"    pm.environment.set(\"future_official_id\", jsonData.user.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Charlie Official\",\n  \"email\": \"charlie@test.com\",\n  \"password\": \"test123\",\n  \"role\": \"citizen\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/signup",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "signup"]
+						}
+					}
+				},
+				{
+					"name": "Signup - Future Admin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set(\"future_admin_token\", jsonData.token);",
+									"    pm.environment.set(\"future_admin_id\", jsonData.user.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Diana Admin\",\n  \"email\": \"diana@test.com\",\n  \"password\": \"test123\",\n  \"role\": \"citizen\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/signup",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "signup"]
+						}
+					}
+				},
+				{
+					"name": "Login - Citizen",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set(\"citizen_token\", jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"alice@test.com\",\n  \"password\": \"test123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{citizen_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "User Profile",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{citizen_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users/profile",
+							"host": ["{{base_url}}"],
+							"path": ["users", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{citizen_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Alice Updated\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/profile",
+							"host": ["{{base_url}}"],
+							"path": ["users", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Deactivate Account",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{citizen_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users/deactivate",
+							"host": ["{{base_url}}"],
+							"path": ["users", "deactivate"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Projects",
+			"item": [
+				{
+					"name": "Get All Projects",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/projects",
+							"host": ["{{base_url}}"],
+							"path": ["projects"]
+						}
+					}
+				},
+				{
+					"name": "Get All Projects - Filtered",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/projects?status=ongoing&department=Public Works",
+							"host": ["{{base_url}}"],
+							"path": ["projects"],
+							"query": [
+								{
+									"key": "status",
+									"value": "ongoing"
+								},
+								{
+									"key": "department",
+									"value": "Public Works"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Project by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/projects/{{project_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["projects", "{{project_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Create Project",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set(\"project_id\", jsonData.project._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{official_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Community Park Renovation\",\n  \"description\": \"Renovating the central park with new playground equipment, walking trails, and picnic areas\",\n  \"department\": \"Parks and Recreation\",\n  \"location\": \"Central District\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/projects",
+							"host": ["{{base_url}}"],
+							"path": ["projects"]
+						}
+					}
+				},
+				{
+					"name": "Update Project",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{official_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Updated Community Park Renovation\",\n  \"description\": \"Updated description with additional features\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/projects/{{project_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["projects", "{{project_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Project Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{official_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"ongoing\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/projects/{{project_id}}/status",
+							"host": ["{{base_url}}"],
+							"path": ["projects", "{{project_id}}", "status"]
+						}
+					}
+				},
+				{
+					"name": "Update Project Progress",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{official_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"progress\": 45,\n  \"notes\": \"Phase 1 completed, starting Phase 2\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/projects/{{project_id}}/progress",
+							"host": ["{{base_url}}"],
+							"path": ["projects", "{{project_id}}", "progress"]
+						}
+					}
+				},
+				{
+					"name": "Archive Project",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{official_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/projects/{{project_id}}/archive",
+							"host": ["{{base_url}}"],
+							"path": ["projects", "{{project_id}}", "archive"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Budgets",
+			"item": [
+				{
+					"name": "Get Budget by Project",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/budgets/project/{{project_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["budgets", "project", "{{project_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Budget History",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/budgets/project/{{project_id}}/history",
+							"host": ["{{base_url}}"],
+							"path": ["budgets", "project", "{{project_id}}", "history"]
+						}
+					}
+				},
+				{
+					"name": "Add Budget",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{official_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"allocatedAmount\": 2500000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/budgets/project/{{project_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["budgets", "project", "{{project_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Budget",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{official_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"allocatedAmount\": 3000000,\n  \"spentAmount\": 1250000,\n  \"notes\": \"Additional funding allocated, 42% spent\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/budgets/project/{{project_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["budgets", "project", "{{project_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Comments",
+			"item": [
+				{
+					"name": "Get Comments by Project",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/comments/project/{{project_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "project", "{{project_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Add Comment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set(\"comment_id\", jsonData.comment._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{citizen_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"This is a much-needed project! The park has been neglected for years.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/comments/project/{{project_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "project", "{{project_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Comment",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{citizen_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"Updated comment: This project is excellent and well-planned!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/comments/{{comment_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "{{comment_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{citizen_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/comments/{{comment_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "{{comment_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Issues",
+			"item": [
+				{
+					"name": "Get All Issues",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/issues",
+							"host": ["{{base_url}}"],
+							"path": ["issues"]
+						}
+					}
+				},
+				{
+					"name": "Get All Issues - Filtered",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/issues?status=open&project={{project_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["issues"],
+							"query": [
+								{
+									"key": "status",
+									"value": "open"
+								},
+								{
+									"key": "project",
+									"value": "{{project_id}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Issue by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/issues/{{issue_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["issues", "{{issue_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Create Issue",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set(\"issue_id\", jsonData.issue._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{citizen_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Safety Concern\",\n  \"description\": \"There are no safety barriers around the construction site\",\n  \"category\": \"Safety\",\n  \"priority\": \"high\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/issues/project/{{project_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["issues", "project", "{{project_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Issue Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{official_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"in_progress\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/issues/{{issue_id}}/status",
+							"host": ["{{base_url}}"],
+							"path": ["issues", "{{issue_id}}", "status"]
+						}
+					}
+				},
+				{
+					"name": "Respond to Issue",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{official_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"response\": \"We have addressed the safety concern by installing barriers. Thank you for reporting.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/issues/{{issue_id}}/respond",
+							"host": ["{{base_url}}"],
+							"path": ["issues", "{{issue_id}}", "respond"]
+						}
+					}
+				},
+				{
+					"name": "Escalate Issue",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{citizen_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"escalatedTo\": \"{{future_official_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/issues/{{issue_id}}/escalate",
+							"host": ["{{base_url}}"],
+							"path": ["issues", "{{issue_id}}", "escalate"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users"]
+						}
+					}
+				},
+				{
+					"name": "Get All Users - Filtered",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users?role=citizen&isActive=true",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users"],
+							"query": [
+								{
+									"key": "role",
+									"value": "citizen"
+								},
+								{
+									"key": "isActive",
+									"value": "true"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{citizen_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users", "{{citizen_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Assign Role - Make Official",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    // After assigning official role, login again to get official token",
+									"    pm.environment.set(\"official_id\", pm.environment.get(\"future_official_id\"));",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"role\": \"official\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{future_official_id}}/role",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users", "{{future_official_id}}", "role"]
+						}
+					}
+				},
+				{
+					"name": "Assign Role - Make Admin",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"role\": \"admin\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{future_admin_id}}/role",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users", "{{future_admin_id}}", "role"]
+						}
+					}
+				},
+				{
+					"name": "Block User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{citizen_id}}/block",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users", "{{citizen_id}}", "block"]
+						}
+					}
+				},
+				{
+					"name": "Unblock User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{citizen_id}}/unblock",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users", "{{citizen_id}}", "unblock"]
+						}
+					}
+				},
+				{
+					"name": "Deactivate User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{citizen_id}}/deactivate",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users", "{{citizen_id}}", "deactivate"]
+						}
+					}
+				},
+				{
+					"name": "Reactivate User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{citizen_id}}/reactivate",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users", "{{citizen_id}}", "reactivate"]
+						}
+					}
+				},
+				{
+					"name": "Delete Comment (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/comments/{{comment_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "comments", "{{comment_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Platform Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/stats",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "stats"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000/api",
+			"type": "string"
+		},
+		{
+			"key": "citizen_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "official_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "project_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "comment_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "issue_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
